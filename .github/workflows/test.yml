@@ -1,0 +1,11 @@
+name: Run Pipeline Tests
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dependencies
+        run: pip install pytest pandas
+      - name: Run tests
+        run: pytest tests/ -v
